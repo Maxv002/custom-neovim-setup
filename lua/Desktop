@@ -1,0 +1,41 @@
+vim.g.loaded_netrw = 1
+vim.g.loaded_netrwPlugin = 1
+
+return {
+  "nvim-tree/nvim-tree.lua",
+  lazy = false,
+  dependencies = {
+    "nvim-tree/nvim-web-devicons",
+  },
+  config = function()
+    require("nvim-tree").setup({
+      sort_by = "case_sensitive",
+      view = {
+        width = 35,
+        side = "left",
+      },
+      renderer = {
+        group_empty = true,
+      },
+      filters = {
+        dotfiles = false,
+      },
+      actions = {
+        open_file = {
+          quit_on_open = false,
+        },
+      },
+    })
+
+    -- Keymap to toggle the tree
+    vim.keymap.set("n", "<leader>e", function()
+       local view = require("nvim-tree.view")
+       if view.is_visible() then
+       	require("nvim-tree.api").tree.focus()
+       else
+	       require("nvim-tree.api").tree.open()
+       end
+       end)
+end
+}
+
